@@ -1,4 +1,4 @@
-// js/Frm-cotizar.js - OPTIMIZADO
+// js/Frm-cotizar.js - OPTIMIZADO Y CORREGIDO
 import { insertTicket } from './supabase-public.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnCerrar = document.getElementById('btnCerrarMensaje');
     const btnNueva = document.getElementById('btnNuevaCotizacion');
 
+    // Si no estamos en la página de cotizar, no hacemos nada
     if (!form) return;
 
     function generarCodigoTicket() {
@@ -40,15 +41,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const codigoTicket = generarCodigoTicket();
 
+        // Validar que los elementos existan antes de leer sus valores
+        const nombreEl = document.getElementById('nombre');
+        const emailEl = document.getElementById('email');
+        const telefonoEl = document.getElementById('telefono');
+        const tipoProyectoEl = document.getElementById('tipo-proyecto');
+        const presupuestoEl = document.getElementById('presupuesto');
+        const plazoEl = document.getElementById('plazo');
+        const descripcionEl = document.getElementById('descripcion');
+
         const ticketData = {
             codigo_ticket: codigoTicket,
-            nombre: document.getElementById('nombre').value.trim(),
-            email: document.getElementById('email').value.trim(),
-            telefono: document.getElementById('telefono').value.trim(),
-            tipo_proyecto: document.getElementById('tipo-proyecto').value,
-            presupuesto: document.getElementById('presupuesto').value,
-            plazo: document.getElementById('plazo').value,
-            descripcion: document.getElementById('descripcion').value.trim(),
+            nombre: nombreEl ? nombreEl.value.trim() : '',
+            email: emailEl ? emailEl.value.trim() : '',
+            telefono: telefonoEl ? telefonoEl.value.trim() : '',
+            tipo_proyecto: tipoProyectoEl ? tipoProyectoEl.value : '',
+            presupuesto: presupuestoEl ? presupuestoEl.value : '',
+            plazo: plazoEl ? plazoEl.value : '',
+            descripcion: descripcionEl ? descripcionEl.value.trim() : '',
             estado: 'recibido'
         };
 
@@ -59,22 +69,29 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const btn = form.querySelector('.btn-enviar');
-        const originalText = btn.innerHTML;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Procesando...';
-        btn.disabled = true;
+        const originalText = btn ? btn.innerHTML : 'Enviar';
+        
+        if (btn) {
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Procesando...';
+            btn.disabled = true;
+        }
 
         try {
+            // Llamamos a la función que ya sabemos que funciona
             await insertTicket(ticketData);
 
-            ticketNumeroSpan.textContent = codigoTicket;
-            form.style.display = 'none';
-            mensajeExito.style.display = 'block';
+            if (ticketNumeroSpan) ticketNumeroSpan.textContent = codigoTicket;
+            if (form) form.style.display = 'none';
+            if (mensajeExito) mensajeExito.style.display = 'block';
+            
         } catch (error) {
             console.error('Error al insertar ticket:', error);
-            alert('Hubo un inconveniente al procesar tu solicitud: ' + error.message);
+            alert('Hubo un inconveniente al procesar tu solicitud: ' + (error.message || 'Error desconocido'));
         } finally {
-            btn.innerHTML = originalText;
-            btn.disabled = false;
+            if (btn) {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
             enviando = false;
         }
     });
