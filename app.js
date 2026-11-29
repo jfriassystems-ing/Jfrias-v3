@@ -115,8 +115,11 @@ async function cargarPagina(nombrePagina) {
         });
 
         conectarEventosInternos();
-        ejecutarScriptEspecifico(nombrePagina);
-        setTimeout(conectarBotonesCTA, 100);
+        
+        // Retraso para asegurar que el HTML inyectado ya esté en el DOM antes de cargar el script
+        setTimeout(() => {
+            ejecutarScriptEspecifico(nombrePagina);
+        }, 100);
 
         if (!redLenta()) {
             precargarPaginasRelacionadas(nombrePagina);

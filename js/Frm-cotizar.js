@@ -1,16 +1,16 @@
-// js/Frm-cotizar.js - OPTIMIZADO Y CORREGIDO
+// js/Frm-cotizar.js - VERSIÓN DEFINITIVA PARA SPA
 import { insertTicket } from './supabase-public.js';
 
-document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('form-cotizacion');
-    const mensajeExito = document.getElementById('mensaje-exito');
-    const ticketNumeroSpan = document.getElementById('ticketNumero');
-    const btnCerrar = document.getElementById('btnCerrarMensaje');
-    const btnNueva = document.getElementById('btnNuevaCotizacion');
+// En una SPA, el HTML ya está inyectado cuando este script se carga.
+// No usamos DOMContentLoaded para evitar que el script se detenga.
 
-    // Si no estamos en la página de cotizar, no hacemos nada
-    if (!form) return;
+const form = document.getElementById('form-cotizacion');
+const mensajeExito = document.getElementById('mensaje-exito');
+const ticketNumeroSpan = document.getElementById('ticketNumero');
+const btnCerrar = document.getElementById('btnCerrarMensaje');
+const btnNueva = document.getElementById('btnNuevaCotizacion');
 
+if (form) {
     function generarCodigoTicket() {
         const fecha = new Date();
         const año = fecha.getFullYear().toString().slice(-2);
@@ -41,7 +41,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const codigoTicket = generarCodigoTicket();
 
-        // Validar que los elementos existan antes de leer sus valores
         const nombreEl = document.getElementById('nombre');
         const emailEl = document.getElementById('email');
         const telefonoEl = document.getElementById('telefono');
@@ -77,13 +76,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-            // Llamamos a la función que ya sabemos que funciona
             await insertTicket(ticketData);
 
             if (ticketNumeroSpan) ticketNumeroSpan.textContent = codigoTicket;
             if (form) form.style.display = 'none';
             if (mensajeExito) mensajeExito.style.display = 'block';
             
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
         } catch (error) {
             console.error('Error al insertar ticket:', error);
             alert('Hubo un inconveniente al procesar tu solicitud: ' + (error.message || 'Error desconocido'));
@@ -95,4 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
             enviando = false;
         }
     });
-});
+} else {
+    console.warn('El formulario de cotización no está en el DOM todavía.');
+}
