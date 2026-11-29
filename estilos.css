@@ -192,29 +192,46 @@ body {
     contain: layout style;
 }
 
-.sidebar-logo-container { display: flex; justify-content: center; align-items: center; margin-bottom: 2rem; padding: 10px; cursor: pointer; position: relative; overflow: hidden; border-radius: 50%; }
-.neon-circle-logo { display: flex; justify-content: center; align-items: center; }
+/* ===== ESTILOS PARA LOS LOGOS (ACTUALIZADOS) ===== */
+.sidebar-logo-container { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    margin-bottom: 2rem; 
+    padding: 0; 
+    cursor: pointer; 
+    position: relative; 
+    overflow: visible; 
+    border-radius: 0; 
+    background: transparent; 
+}
 
-/* ===== ESTILOS PARA LOS LOGOS ===== */
-/* Estilo general para mantener el efecto neón */
+.neon-circle-logo { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    background: transparent;
+}
+
+/* Estilos generales para ambos logos (sin el filtro de brillo) */
 .logo-desktop, .logo-mobile {
     object-fit: contain;
-    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.5));
+    filter: none;
     transition: transform 0.3s ease;
 }
 
-/* Tamaño del logo de escritorio */
+/* Tamaño exacto para escritorio */
 .logo-desktop {
-    height: 50px; /* Ajusta este valor si tu logo es más alto o bajo */
+    height: 80px; 
     width: auto;
-    max-width: 200px;
+    max-width: 220px;
 }
 
-/* Tamaño del logo móvil */
+/* Tamaño exacto para móvil */
 .logo-mobile {
-    height: 40px; /* Ajusta este valor si tu logo es más alto o bajo */
+    height: 60px; 
     width: auto;
-    max-width: 150px;
+    max-width: 180px;
 }
 
 .logo-desktop:hover, .logo-mobile:hover {
@@ -222,7 +239,13 @@ body {
 }
 /* ==================================================== */
 
-.sidebar-nav { display: flex; flex-direction: column; gap: 0.8rem; width: 100%; flex-grow: 1; }
+.sidebar-nav { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 0.5rem; /* Reducido un poco para que quepa bien el logo grande */
+    width: 100%; 
+    flex-grow: 1; 
+}
 .sidebar-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; padding: 0.75rem 0.8rem; border-radius: 10px; display: flex; align-items: center; gap: 12px; transition: all 0.3s ease; border: 1px solid transparent; will-change: background-color, border-color; }
 .sidebar-nav a i { width: 18px; text-align: center; font-size: 0.85rem; }
 .sidebar-nav a:hover, .sidebar-nav a.activo { color: var(--primary); background-color: rgba(94, 191, 255, 0.08); border-color: var(--primary); box-shadow: 0 0 10px rgba(94, 191, 255, 0.2); }
