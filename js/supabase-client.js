@@ -25,7 +25,7 @@ export async function obtenerConfigPagina(slug) {
         const { data: pagina, error: errPagina } = await supabase
             .from('paginas')
             .select('id, titulo, activa')
-           eq('slug', slug)
+            .eq('slug', slug) // <-- AQUÍ ESTABA EL ERROR (faltaba el punto)
             .eq('activa', true)
             .maybeSingle();
 
@@ -105,7 +105,6 @@ export async function deleteServicio(id) {
 export async function getFacturas() {
     const { data, error } = await supabase
         .from('facturas')
-        // FIX: Usando el nombre exacto de la llave foránea
         .select(`*, clientes!facturas_cliente_id_fkey (nombre, telefono, direccion, rnc_cedula)`)
         .order('id', { ascending: false });
     if (error) throw error;

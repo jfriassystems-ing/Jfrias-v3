@@ -68,13 +68,13 @@ export async function obtenerProyectosActivos(limit = 20) {
 }
 
 export async function insertTicket(ticket) {
-    // Se eliminó el .select() para evitar el error 403/401 de RLS (falta de permiso SELECT)
+    // IMPORTANTE: Sin .select() para evitar el error 401/403 de RLS
     const { error } = await rest
         .from('tickets')
         .insert([ticket]);
 
     if (error) throw error;
-    return true; // Retornamos true para indicar que el ticket se guardó correctamente
+    return true; 
 }
 
 export function limpiarCacheConfig() {
