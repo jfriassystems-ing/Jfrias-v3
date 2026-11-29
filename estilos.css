@@ -303,3 +303,27 @@ body {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+
+
+/* Nuevo estilo para la imagen del logo */
+.logo-img {
+    height: 40px; /* Ajusta este valor según el tamaño de tu logo */
+    width: auto;
+    max-width: 150px; /* Para evitar que se salga del menú */
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.5)); /* Mantiene el efecto neón */
+    transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.05); /* Un pequeño efecto al pasar el mouse */
+}
+
+/* En móviles, quizás quieras que sea un poco más pequeño */
+@media (max-width: 768px) {
+    .logo-img {
+        height: 32px;
+    }
+}
