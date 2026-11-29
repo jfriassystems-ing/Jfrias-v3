@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JfriasSystems | Desarrollo de Software en RD</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://ojczmkjhrxigpxcxladg.supabase.co">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="estilos.css">
+    
+    <link rel="prefetch" href="page/home.html">
+    <link rel="prefetch" href="css/home.css">
+    <link rel="prefetch" href="js/home.js">
+    <link rel="prefetch" href="page/contacto.html">
+    <link rel="prefetch" href="page/proyecto.html">
+    
+    <meta name="description" content="Desarrollo web profesional en República Dominicana. Sistemas digitales, bases de datos y soluciones empresariales por JfriasSystems.">
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ESCRITORIO ===== -->
+    <aside class="main-sidebar">
+        <div class="sidebar-logo-container">
+            <div class="neon-circle-logo">
+                <span class="logo-text">JfriasSystems</span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a data-s="home" href="?page=home" class="activo"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a data-s="sobre-mi" href="?page=sobre-mi"><i class="fa-regular fa-user"></i> Sobre Mí</a>
+            <a data-s="proyecto" href="?page=proyecto"><i class="fa-solid fa-diagram-project"></i> Proyecto</a>
+            <a data-s="sistemas" href="?page=sistemas"><i class="fa-solid fa-laptop-code"></i> Sistemas</a>
+            <a data-s="desarrollo" href="?page=desarrollo"><i class="fa-solid fa-code"></i> Desarrollo</a>
+            <a data-s="bases-datos" href="?page=bases-datos"><i class="fa-solid fa-database"></i> Bases de Datos</a>
+            <a data-s="contacto" href="?page=contacto"><i class="fa-regular fa-envelope"></i> Contacto</a>
+        </nav>
+        
+        <a data-s="cotizar" href="?page=cotizar" class="btn-cta-premium">
+            <i class="fa-solid fa-file-invoice-dollar"></i> Cotizar Página Web
+        </a>
+    </aside>
+
+    <!-- ===== SIDEBAR MÓVIL SUPERIOR ===== -->
+    <aside class="sidebar-top">
+        <div class="sidebar-logo-container">
+            <div class="neon-circle-logo">
+                <span class="logo-text">JfriasSystems</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== SIDEBAR MÓVIL INFERIOR ===== -->
+    <aside class="sidebar-bottom">
+        <nav class="bar-container">
+            <a class="nav-item fixed" data-s="home" href="?page=home"><i class="fa-solid fa-house"></i></a>
+
+            <div id="dynamic-group" class="dynamic-content">
+                <div class="group active" id="group-1">
+                    <a data-s="sobre-mi" href="?page=sobre-mi"><i class="fa-regular fa-user"></i></a>
+                    <a data-s="proyecto" href="?page=proyecto"><i class="fa-solid fa-diagram-project"></i></a>
+                    <a data-s="sistemas" href="?page=sistemas"><i class="fa-solid fa-laptop-code"></i></a>
+                </div>
+                <div class="group" id="group-2">
+                    <a data-s="desarrollo" href="?page=desarrollo"><i class="fa-solid fa-code"></i></a>
+                    <a data-s="bases-datos" href="?page=bases-datos"><i class="fa-solid fa-database"></i></a>
+                    <a data-s="contacto" href="?page=contacto"><i class="fa-regular fa-envelope"></i></a>
+                    <a data-s="cotizar" href="?page=cotizar"><i class="fa-solid fa-file-invoice-dollar"></i></a>
+                </div>
+            </div>
+
+            <button id="btn-toggle" class="nav-item toggle">
+                <i class="fa-solid fa-sync"></i>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main id="contenido">
+        <div class="loader">Cargando...</div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

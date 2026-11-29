@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "framework": null,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/home", "destination": "/index.html?page=home" },
+    { "source": "/sobre-mi", "destination": "/index.html?page=sobre-mi" },
+    { "source": "/sistemas", "destination": "/index.html?page=sistemas" },
+    { "source": "/desarrollo", "destination": "/index.html?page=desarrollo" },
+    { "source": "/bases-datos", "destination": "/index.html?page=bases-datos" },
+    { "source": "/proyecto", "destination": "/index.html?page=proyecto" },
+    { "source": "/contacto", "destination": "/index.html?page=contacto" },
+    { "source": "/cotizar", "destination": "/index.html?page=cotizar" }
+  ],
+  "headers": [
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

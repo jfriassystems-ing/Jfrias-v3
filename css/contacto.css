@@ -1,0 +1,8 @@
+/* ===== CONTACTO ===== */
+/* .seccion-interior, .titulo-hero, .lead, .botones-grupo y .btn ya están en estilos.css */
+
+.seccion-interior {
+    max-width: 800px; /* Contacto es más angosto */
+}
+
+/* Aquí no hay más estilos únicos, todo se reutiliza de estilos.css */

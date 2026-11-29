@@ -1,0 +1,7 @@
+/* ===== SISTEMAS ===== */
+/* .seccion-interior, .titulo-hero, .lead y .pilar están en estilos.css */
+
+/* En sistemas.css solo definimos el color azul por defecto de sus pilares */
+.pilar h2 { border-left-color: #5ebfff; }
+.pilar li::before { color: #5ebfff; }
+.pilar:hover { border-color: rgba(94, 191, 255, 0.4); }

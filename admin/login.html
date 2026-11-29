@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Login | Admin Panel — ing.Jfrias</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <main class="login-container">
+        <header class="login-header">
+            <div class="login-icon" aria-hidden="true">
+                <i class="fa-solid fa-user-cog"></i>
+            </div>
+            <h1>Panel Admin</h1>
+            <p>Ingresa tus credenciales</p>
+        </header>
+
+        <div id="error-message" class="error-message" role="alert" aria-live="polite"></div>
+
+        <form id="login-form" novalidate>
+            <div class="form-group">
+                <label for="email">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i> Correo electrónico
+                </label>
+                <input type="email" id="email" name="email" required autocomplete="username" inputmode="email" placeholder="admin@ejemplo.com">
+            </div>
+            <div class="form-group">
+                <label for="password">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i> Contraseña
+                </label>
+                <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-login">
+                <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
+                <span>Iniciar Sesión</span>
+            </button>
+        </form>
+    </main>
+
+    <script type="module">
+        import { supabase } from '../js/supabase-client.js';
+
+        const form = document.getElementById('login-form');
+        const errorDiv = document.getElementById('error-message');
+        const submitBtn = form.querySelector('.btn-login');
+        const submitLabel = submitBtn.querySelector('span');
+
+        function showError(msg) {
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+        }
+
+        function clearError() {
+            errorDiv.style.display = 'none';
+            errorDiv.textContent = '';
+        }
+
+        function setLoading(isLoading) {
+            submitBtn.disabled = isLoading;
+            if (isLoading) {
+                submitLabel.textContent = 'Verificando...';
+                submitBtn.querySelector('i').className = 'fa-solid fa-spinner fa-spin';
+            } else {
+                submitLabel.textContent = 'Iniciar Sesión';
+                submitBtn.querySelector('i').className = 'fa-solid fa-arrow-right-to-bracket';
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearError();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                showError('Completa todos los campos.');
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                const { error } = await supabase.auth.signInWithPassword({ email, password });
+                if (error) throw error;
+                window.location.replace('panel-admin.html');
+            } catch (error) {
+                if (error?.status === 429) {
+                    showError('Demasiados intentos. Espera un momento.');
+                } else {
+                    showError('Correo o contraseña incorrectos.');
+                }
+                setLoading(false);
+            }
+        });
+    </script>
+</body>
+</html>

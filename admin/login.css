@@ -1,0 +1,97 @@
+/* ===== LOGIN ADMIN ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg-dark: #0a0f1a;
+    --bg-card: #131c2e;
+    --primary: #3b82f6;
+    --primary-alt: #8b5cf6;
+    --danger: #ef4444;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #1e293b;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(135deg, var(--bg-dark) 0%, #0d1424 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.login-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.login-header { text-align: center; margin-bottom: 32px; }
+
+.login-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-alt));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.login-icon i { font-size: 28px; color: #fff; }
+
+.login-header h1 { color: var(--text-main); font-size: 24px; margin-bottom: 8px; }
+.login-header p { color: var(--text-muted); font-size: 14px; }
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 8px; }
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus { outline: none; border-color: var(--primary); }
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-alt));
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    font-family: inherit;
+}
+
+.btn-login:hover:not(:disabled) { transform: translateY(-2px); opacity: 0.9; }
+.btn-login:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.error-message {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--danger);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 20px;
+    color: var(--danger);
+    font-size: 13px;
+    text-align: center;
+    display: none;
+}
