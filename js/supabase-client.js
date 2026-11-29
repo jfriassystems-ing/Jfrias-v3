@@ -101,28 +101,34 @@ export async function deleteServicio(id) {
     if (error) throw error;
 }
 
-// ===== ADMIN: FACTURAS =====
 export async function getFacturas() {
     const { data, error } = await supabase
         .from('facturas')
-        .select(`*, clientes!facturas_cliente_id_fkey (nombre, telefono, direccion, rnc_cedula)`)
+        // Usamos la sintaxis simplificada: solo el nombre de la tabla relacionada
+        .select('*, clientes (nombre, telefono, direccion, rnc_cedula)')
         .order('id', { ascending: false });
-    if (error) throw error;
+    
+    if (error) {
+        console.error("Error en getFacturas:", error);
+        throw error;
+    }
     return data || [];
 }
 
 export async function getFacturaById(id) {
     const { data: factura, error } = await supabase
         .from('facturas')
-        .select(`*, clientes!facturas_cliente_id_fkey (*)`)
+        .select('*, clientes (*)') // Lo mismo aquí
         .eq('id', id)
         .single();
+        
     if (error) throw error;
 
     const { data: items, error: errItems } = await supabase
         .from('factura_detalle')
         .select('*')
         .eq('factura_id', id);
+        
     if (errItems) throw errItems;
 
     return {
