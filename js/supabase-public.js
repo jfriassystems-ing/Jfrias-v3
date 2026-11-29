@@ -23,7 +23,7 @@ export async function obtenerConfigPagina(slug) {
     }
 
     try {
-        // 1. Buscamos la página por su babosa
+        // 1. Buscamos la página por su slug
         const { data: pagina, error: errPagina } = await rest
             .from('paginas')
             .select('id, titulo, activa')
@@ -68,13 +68,13 @@ export async function obtenerProyectosActivos(limit = 20) {
 }
 
 export async function insertTicket(ticket) {
-    const { data, error } = await rest
+    // Se eliminó el .select() para evitar el error 403/401 de RLS (falta de permiso SELECT)
+    const { error } = await rest
         .from('tickets')
-        .insert([ticket])
-        .select();
+        .insert([ticket]);
 
     if (error) throw error;
-    return data;
+    return true; // Retornamos true para indicar que el ticket se guardó correctamente
 }
 
 export function limpiarCacheConfig() {
