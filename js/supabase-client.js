@@ -25,7 +25,7 @@ export async function obtenerConfigPagina(slug) {
         const { data: pagina, error: errPagina } = await supabase
             .from('paginas')
             .select('id, titulo, activa')
-            .eq('slug', slug) // <-- AQUÍ ESTABA EL ERROR (faltaba el punto)
+            .eq('slug', slug)
             .eq('activa', true)
             .maybeSingle();
 
@@ -101,11 +101,12 @@ export async function deleteServicio(id) {
     if (error) throw error;
 }
 
+// ===== ADMIN: FACTURAS =====
 export async function getFacturas() {
     const { data, error } = await supabase
         .from('facturas')
-        // Usamos la sintaxis simplificada: solo el nombre de la tabla relacionada
-        .select('*, clientes (nombre, telefono, direccion, rnc_cedula)')
+        // CORREGIDO: Se eliminó 'direccion' de la consulta
+        .select('*, clientes (nombre, telefono, rnc_cedula)')
         .order('id', { ascending: false });
     
     if (error) {
@@ -118,7 +119,7 @@ export async function getFacturas() {
 export async function getFacturaById(id) {
     const { data: factura, error } = await supabase
         .from('facturas')
-        .select('*, clientes (*)') // Lo mismo aquí
+        .select('*, clientes (*)') 
         .eq('id', id)
         .single();
         
